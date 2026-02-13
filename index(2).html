@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Valentine</title>
+    
+
+  </head>
+    
+  <body>
+  <div class="container">
+
+  <h1 class="title">Happy Valentine 💌</h1>
+
+  <button id="btn">Open Your Surprise 🍓</button>
+
+  <p id="message" class="hidden">
+    Untuk Gebi tercinta 🤍🍓  
+    Happy Valentine’s Day, my favorite     human.  
+    Thank you for being my safe place,  
+    my random laugh partner,  
+    and the one who understands my chaos without judging it.
+
+  Makasih sudah selalu ada,  
+  di saat aku overthinking,  
+  di saat aku lagi happy banget,  
+  bahkan di saat aku cuma butuh ditemenin tanpa ngomong apa-apa.
+
+  You make my world softer, warmer, and way sweeter.  
+  Kayak strawberry di atas cake ini — kecil tapi bikin semuanya perfect 🍓✨  
+
+  I’m so grateful for you.  
+  Not just today, not just this Valentine,  
+  but every single day.
+
+  Semoga persahabatan kita panjang,  
+  penuh cerita absurd,  
+  penuh mimpi yang kita capai bareng,  
+  dan penuh tawa yang nggak ada habisnya.
+
+  Stay shining, stay kind, stay you.  
+  I love you platonically but aggressively 💕  
+
+  Forever your bestie 💌
+</p>
+
+  <!-- Cake -->
+  <div class="cake hidden" id="cake">
+    <div class="plate"></div>
+
+    <div class="layer layer-bottom"></div>
+    <div class="layer layer-middle"></div>
+    <div class="layer layer-top"></div>
+
+    <div class="icing"></div>
+
+    <!-- Strawberry -->
+    <div class="strawberry s1"></div>
+    <div class="strawberry s2"></div>
+    <div class="strawberry s3"></div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="music" loop>
+    <source src="https://files.catbox.moe/1z0pr3.mp3" type="audio/mp3">
+  </audio>
+
+</div>
+
+<style>
+  body {
+  margin: 0;
+  background: linear-gradient(to bottom, #ffe6f0, #ffc2d1);
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding-top: 50px;
+  min-height: 100vh;
+}
+
+.title {
+  color: #d63384;
+  font-size: 28px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e6005c;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #6a0572;
+  white-space: pre-line;
+}
+
+/* Cake */
+.cake {
+  position: relative;
+  width: 260px;
+  height: 220px;
+  margin: 60px auto;
+}
+
+/* Plate */
+.plate {
+  width: 280px;
+  height: 20px;
+  background: #eee;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  left: -10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Layers */
+.layer {
+  position: absolute;
+  width: 260px;
+  height: 60px;
+  border-radius: 20px;
+  left: 0;
+  box-shadow: inset 0 -5px rgba(0,0,0,0.08);
+}
+
+.layer-bottom {
+  bottom: 20px;
+  background: linear-gradient(to bottom, #ff99ac, #ff758f);
+}
+
+.layer-middle {
+  bottom: 75px;
+  background: linear-gradient(to bottom, #ffb3c6, #ff8fab);
+}
+
+.layer-top {
+  bottom: 130px;
+  background: linear-gradient(to bottom, #ffd6e0, #ffb3c6);
+}
+
+/* Icing */
+.icing {
+  position: absolute;
+  width: 260px;
+  height: 40px;
+  background: white;
+  border-radius: 20px 20px 15px 15px;
+  bottom: 160px;
+}
+
+/* Strawberry */
+.strawberry {
+  position: absolute;
+  width: 22px;
+  height: 28px;
+  background: #e63946;
+  border-radius: 50% 50% 45% 45%;
+  bottom: 180px;
+}
+
+.strawberry::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  width: 14px;
+  height: 10px;
+  background: #2a9d8f;
+  border-radius: 50%;
+}
+
+.s1 { left: 70px; }
+.s2 { left: 120px; }
+.s3 { left: 170px; }
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  color: #ff4d88;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+</style>
+  
+<script>
+  const btn = document.getElementById("btn");
+const cake = document.getElementById("cake");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+btn.addEventListener("click", () => {
+  cake.classList.remove("hidden");
+  message.classList.remove("hidden");
+  createHearts();
+  if (music.paused) {
+     music.play();
+    btn.innerText = "Stop music 🍪"
+  } else {
+    music.pause();
+    btn.innerText = "Play music 🍰"
+  }
+});
+
+function createHearts() {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+}
+</script>
+    
+  </body>
+  
+</html>
